@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Cloud Café</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">Cloud Café</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="subtitle">Coffee powered by the cloud</p>
+
+                <h1>Welcome to Cloud Café</h1>
+
+                <p>
+                    Relax, recharge and enjoy freshly prepared drinks
+                    in a comfortable environment.
+                </p>
+
+                <a href="#menu" class="button">View Our Menu</a>
+            </div>
+        </section>
+
+        <section id="menu" class="section">
+            <div class="section-heading">
+                <p class="subtitle">Freshly prepared</p>
+                <h2>Popular Menu Items</h2>
+            </div>
+
+            <div class="menu-grid">
+
+                {% for item in menu_items %}
+
+                    <article class="menu-card">
+                        <div class="menu-icon">☕</div>
+
+                        <h3>{{ item.name }}</h3>
+
+                        <p>{{ item.description }}</p>
+
+                        <strong>{{ item.price }}</strong>
+                    </article>
+
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <section id="about" class="section about-section">
+            <div>
+                <p class="subtitle">Our story</p>
+
+                <h2>About Cloud Café</h2>
+
+                <p>
+                    Cloud Café is a student-created website developed
+                    using Flask, Docker Compose and Redis.
+                </p>
+
+                <p>
+                    The website demonstrates container networking,
+                    service discovery and persistent data storage.
+                </p>
+            </div>
+
+            <div class="technology-box">
+                <h3>Technologies Used</h3>
+
+                <ul>
+                    <li>Python Flask</li>
+                    <li>HTML and CSS</li>
+                    <li>Docker</li>
+                    <li>Docker Compose</li>
+                    <li>Redis</li>
+                    <li>Git and GitHub</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="visitor-section">
+            <p>This website has been visited</p>
+
+            <div class="visitor-number">
+                {{ visit_count }}
+            </div>
+
+            <p>times</p>
+
+            <small>
+                Redis status: {{ redis_status }}
+            </small>
+        </section>
+
+        <section id="contact" class="section">
+            <div class="section-heading">
+                <p class="subtitle">Get in touch</p>
+                <h2>Contact Us</h2>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-card">
+                    <h3>Location</h3>
+                    <p>Nanyang Polytechnic, Singapore</p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>Opening Hours</h3>
+                    <p>Monday to Friday</p>
+                    <p>9:00 AM to 6:00 PM</p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>Email</h3>
+                    <p>hello@cloudcafe.example</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            © 2026 Cloud Café. Created for the EGL307 project.
+        </p>
+    </footer>
+
+</body>
+</html>

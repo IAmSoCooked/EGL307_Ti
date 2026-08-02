@@ -1,0 +1,274 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #28312c;
+    background: #f8f6f1;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 8%;
+
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid #dedbd3;
+}
+
+.logo {
+    color: #315f4b;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
+    color: #28312c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #4d846c;
+}
+
+.hero {
+    min-height: 82vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 80px 8%;
+
+    background:
+        linear-gradient(
+            rgba(25, 46, 37, 0.74),
+            rgba(25, 46, 37, 0.74)
+        ),
+        url(
+            "https://images.unsplash.com/photo-1445116572660-236099ec97a0"
+        );
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 680px;
+    color: white;
+}
+
+.hero h1 {
+    margin: 10px 0 18px;
+    font-size: clamp(45px, 7vw, 78px);
+    line-height: 1.05;
+}
+
+.hero p {
+    max-width: 580px;
+    font-size: 19px;
+}
+
+.subtitle {
+    color: #ca9d55;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.button {
+    display: inline-block;
+
+    margin-top: 28px;
+    padding: 13px 24px;
+
+    color: white;
+    background: #4d846c;
+
+    border-radius: 7px;
+
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.button:hover {
+    background: #315f4b;
+}
+
+.section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.section h2 {
+    margin-top: 5px;
+    font-size: 38px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.menu-card {
+    padding: 32px;
+
+    background: white;
+    border: 1px solid #e4dfd5;
+    border-radius: 14px;
+
+    box-shadow: 0 9px 25px rgba(0, 0, 0, 0.06);
+}
+
+.menu-icon {
+    margin-bottom: 14px;
+    font-size: 45px;
+}
+
+.menu-card h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.menu-card p {
+    min-height: 55px;
+    margin-bottom: 15px;
+    color: #68716c;
+}
+
+.menu-card strong {
+    color: #4d846c;
+    font-size: 19px;
+}
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: center;
+
+    background: #e8efe9;
+}
+
+.about-section p {
+    margin-top: 15px;
+}
+
+.technology-box {
+    padding: 35px;
+
+    color: white;
+    background: #315f4b;
+
+    border-radius: 14px;
+}
+
+.technology-box h3 {
+    margin-bottom: 15px;
+    font-size: 25px;
+}
+
+.technology-box ul {
+    padding-left: 20px;
+}
+
+.technology-box li {
+    margin-bottom: 7px;
+}
+
+.visitor-section {
+    padding: 65px 20px;
+
+    color: white;
+    background: #ca9d55;
+
+    text-align: center;
+}
+
+.visitor-section p {
+    font-size: 18px;
+}
+
+.visitor-number {
+    margin: 7px 0;
+    font-size: 65px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.visitor-section small {
+    display: block;
+    margin-top: 15px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.contact-card {
+    padding: 26px;
+
+    background: white;
+    border-left: 5px solid #4d846c;
+
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.06);
+}
+
+.contact-card h3 {
+    margin-bottom: 7px;
+}
+
+footer {
+    padding: 25px;
+    color: white;
+    background: #28312c;
+    text-align: center;
+}
+
+@media (max-width: 800px) {
+    .navbar {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    nav {
+        gap: 14px;
+    }
+
+    .menu-grid,
+    .contact-grid,
+    .about-section {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 70vh;
+    }
+}
