@@ -1,0 +1,28 @@
+services:
+  web:
+    build: .
+    working_dir: /app
+    command: python -m pytest -v tests
+
+    environment:
+      - FLASK_ENV=testing
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - PYTHONPATH=/app
+
+    volumes:
+      - ./app:/app
+      - ./tests:/app/tests
+
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
